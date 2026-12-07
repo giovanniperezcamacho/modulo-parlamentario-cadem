@@ -1155,6 +1155,16 @@ const UNITS=window.UNITS, BANK=window.BANK, SIM=window.SIM, MOTIONS=window.MOTIO
 const QMAP={}; BANK.forEach(q=>QMAP[q.id]=q);
 const CP_IDS=[]; UNITS.forEach(u=>u.cp.forEach(id=>CP_IDS.push(id)));
 const EXAM_N=25;
+/* URL de la aplicación web de Google Apps Script que recibe los resultados. Vacío = no se envía nada. */
+const RESULTS_URL='';
+function reportResult(c){
+ if(!RESULTS_URL||REV)return;
+ const g=grade();if(!g.pass)return;
+ const payload={code:c.code,name:c.name,fecha:c.fecha,nota:c.nota,
+  examen:Math.round(g.examPct),base:Math.round(g.base),intentos:S.exam.attempts.length,
+  tiempoMin:Math.round(S.totalSec/60),enviado:new Date().toISOString()};
+ try{fetch(RESULTS_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(()=>{});}catch(e){}
+}
 let memOnly=false;
 
 /* ====== Utilidades ====== */
@@ -1305,7 +1315,7 @@ function renderWelcome(m){
   'Para recibir el certificado necesitas al menos 80 % en la calificación global y también al menos 80 % en el examen final.',
   'El tiempo se mide solo mientras la pestaña está activa. Cada unidad exige un tiempo mínimo de estudio.',
   'Tu progreso se guarda en este navegador. Si no se puede guardar, te avisaremos para que termines en una sola sesión.'
- ].forEach(t=>ul.appendChild(h('li',null,t)));
+ ].concat(RESULTS_URL&&!REV?['Al descargar el certificado, tu nombre, calificación y fecha se registran para la Secretaría del CADEM.']:[]).forEach(t=>ul.appendChild(h('li',null,t)));
  w.appendChild(ul);
  const started=S.started;
  w.appendChild(h('button',{class:'btn',type:'button',onclick:()=>{S.started=true;const n=UNITS.find(u=>!unitDone(u.n));if(!n){go({k:'results'});}else goUnit(n.n);}},started?'Continuar':'Comenzar'));
@@ -1759,8 +1769,9 @@ function renderCert(m){
  async function draw(){const my=++seq;const nm=nameIn.value.trim()||'[Nombre completo]';const cv=await makeCanvas(certData(nm));if(my===seq)prev.src=cv.toDataURL('image/jpeg',0.82);}
  nameIn.addEventListener('input',()=>{S.name=nameIn.value;err.textContent='';clearTimeout(tmr);tmr=setTimeout(draw,350);});
  function need(){const v=nameIn.value.trim();if(v.split(/\s+/).filter(Boolean).length<2){err.textContent='Escribe tu nombre completo (nombre y apellido) para generar el certificado.';nameIn.focus();return false;}S.name=v;save();return true;}
- const bpdf=h('button',{class:'btn',type:'button',onclick:()=>{if(need())downloadPDF(certData(nameIn.value.trim()));}},'Descargar certificado (PDF)');
- const bpng=h('button',{class:'btn sec',type:'button',onclick:()=>{if(need())downloadPNG(certData(nameIn.value.trim()));}},'Descargar certificado (PNG)');
+ const bpdf=h('button',{class:'btn',type:'button',onclick:()=>{if(need()){const c=certData(nameIn.value.trim());reportResult(c);downloadPDF(c);}}},'Descargar certificado (PDF)');
+ const bpng=h('button',{class:'btn sec',type:'button',onclick:()=>{if(need()){const c=certData(nameIn.value.trim());reportResult(c);downloadPNG(c);}}},'Descargar certificado (PNG)');
+ if(RESULTS_URL&&!REV)card.append(h('p',{style:'font-size:.9rem'},'Al descargar el certificado se enviará a la Secretaría del CADEM un registro con tu nombre, la calificación, la fecha y el código del certificado.'));
  card.append(h('div',{style:'display:flex;gap:10px;flex-wrap:wrap'},bpdf,bpng));
  card.append(h('div',{class:'call note'},h('span',{class:'ct'},'Sobre los archivos'),h('div',{html:'El PDF es una página tamaño Carta (Letter) en orientación horizontal, lista para imprimir o enviar. El PNG es la misma imagen en alta resolución. Los dos se generan en tu navegador con el nombre que escribiste.'})));
  m.appendChild(card);
