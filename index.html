@@ -1156,7 +1156,7 @@ const QMAP={}; BANK.forEach(q=>QMAP[q.id]=q);
 const CP_IDS=[]; UNITS.forEach(u=>u.cp.forEach(id=>CP_IDS.push(id)));
 const EXAM_N=25;
 /* URL de la aplicación web de Google Apps Script que recibe los resultados. Vacío = no se envía nada. */
-const RESULTS_URL='';
+const RESULTS_URL='https://script.google.com/macros/s/AKfycbxoczPySB2uRuqm7FEhC1bO700_MkhdAohGYF_eOLfhTw3ayf-vBbAexUe7UWClafy2iw/exec';
 function reportResult(c){
  if(!RESULTS_URL||REV)return;
  const g=grade();if(!g.pass)return;
