@@ -1309,7 +1309,7 @@ function renderWelcome(m){
   h('h1',null,'Procedimiento parlamentario según Robert\'s Rules of Order Newly Revised, 12.ª edición'),
   h('p',null,'Módulo interactivo para la representación estudiantil del CADEM'));
  const ul=h('ul',{class:'rules'});
- ['Duración estimada: 2 horas (8 unidades de unos 10 minutos, una simulación de unos 15 minutos y un examen de unos 25 minutos). Se otorgan 2.0 horas contacto.',
+ ['Duración estimada: 2 horas (8 unidades de unos 10 minutos, una simulación de unos 15 minutos y un examen de unos 25 minutos). Se otorgan 2 horas contacto.',
   'Cada unidad tiene cuatro pantallas y un punto de control de cuatro preguntas. Debes completar una unidad para abrir la siguiente.',
   'Cada pregunta vale 10 puntos si aciertas al primer intento, 5 al segundo y 0 si no. Los puntos de control y la simulación valen el 40 % de la nota; el examen final, el 60 %.',
   'Para recibir el certificado necesitas al menos 80 % en la calificación global y también al menos 80 % en el examen final.',
@@ -1750,7 +1750,8 @@ function certHTML(c,withId){
  +(FIRMA_SECRETARIO_B64?'<img class="abs" alt="Firma" src="'+FIRMA_SECRETARIO_B64+'" style="left:178px;top:568px;width:200px;height:56px;object-fit:contain">':'')
  +(FIRMA_PRESIDENTE_B64?'<img class="abs" alt="Firma" src="'+FIRMA_PRESIDENTE_B64+'" style="left:678px;top:568px;width:200px;height:56px;object-fit:contain">':'')
  +'<div class="sig" style="left:128px;top:628px"><div class="line"></div>Giovanni Pérez Camacho<br>Secretario de Actas y Correspondencia<br>CADEM '+ANO_ACAD+'</div>'
- +'<div class="sig" style="left:628px;top:628px"><div class="line"></div>'+esc(PRESIDENTE)+'<br>Presidente<br>CADEM '+ANO_ACAD+'</div>';
+ +'<div class="sig" style="left:628px;top:628px"><div class="line"></div>'+esc(PRESIDENTE)+'<br>Presidente<br>CADEM '+ANO_ACAD+'</div>'
+ +'<div class="badge" aria-label="Aprobado"><img alt="" src="'+IMG.pawGold+'"><span>APROBADO</span></div>';
 }
 function renderCert(m){
  const g=grade();
@@ -1832,6 +1833,11 @@ async function makeCanvas(c){
   x.strokeStyle='#000';x.lineWidth=1.5;x.beginPath();x.moveTo(s[0]-150,628);x.lineTo(s[0]+150,628);x.stroke();
   x.fillStyle='#000';x.fillText(s[1],s[0],628+5+14);x.fillText(s[2],s[0],628+5+32);x.fillText('CADEM '+ANO_ACAD,s[0],628+5+50);});
  [[fs,278],[fp,778]].forEach(f=>{if(f[0]){const bw=200,bh=56,r=Math.min(bw/f[0].width,bh/f[0].height);const w=f[0].width*r,hh=f[0].height*r;x.drawImage(f[0],f[1]-w/2,624-hh,w,hh);}});
+ /* sello */
+ x.beginPath();x.arc(528,644,44,0,Math.PI*2);x.fillStyle='#012C11';x.fill();x.lineWidth=3;x.strokeStyle='#FFD300';x.stroke();
+ x.beginPath();x.arc(528,644,37,0,Math.PI*2);x.lineWidth=1.5;x.stroke();
+ if(paw)x.drawImage(paw,513,624,30,30*paw.height/paw.width);
+ x.fillStyle='#fff';x.font='bold 8px '+SANS;if(x.letterSpacing!==undefined)x.letterSpacing='0.5px';x.fillText('APROBADO',528+0.3,669);if(x.letterSpacing!==undefined)x.letterSpacing='0px';
  return cv;
 }
 async function downloadPNG(c){
