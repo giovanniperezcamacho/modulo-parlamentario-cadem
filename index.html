@@ -1750,9 +1750,7 @@ function certHTML(c,withId){
  +(FIRMA_SECRETARIO_B64?'<img class="abs" alt="Firma" src="'+FIRMA_SECRETARIO_B64+'" style="left:178px;top:568px;width:200px;height:56px;object-fit:contain">':'')
  +(FIRMA_PRESIDENTE_B64?'<img class="abs" alt="Firma" src="'+FIRMA_PRESIDENTE_B64+'" style="left:678px;top:568px;width:200px;height:56px;object-fit:contain">':'')
  +'<div class="sig" style="left:128px;top:628px"><div class="line"></div>Giovanni Pérez Camacho<br>Secretario de Actas y Correspondencia<br>CADEM '+ANO_ACAD+'</div>'
- +'<div class="sig" style="left:628px;top:628px"><div class="line"></div>'+esc(PRESIDENTE)+'<br>Presidente<br>CADEM '+ANO_ACAD+'</div>'
- +'<div class="badge" aria-label="Aprobado"><img alt="" src="'+IMG.pawGold+'"><span>APROBADO</span></div>'
- +'<div class="ctr foot">Horas contacto estimadas por el CADEM; no constituyen horas crédito acreditadas oficialmente.</div>';
+ +'<div class="sig" style="left:628px;top:628px"><div class="line"></div>'+esc(PRESIDENTE)+'<br>Presidente<br>CADEM '+ANO_ACAD+'</div>';
 }
 function renderCert(m){
  const g=grade();
@@ -1834,12 +1832,6 @@ async function makeCanvas(c){
   x.strokeStyle='#000';x.lineWidth=1.5;x.beginPath();x.moveTo(s[0]-150,628);x.lineTo(s[0]+150,628);x.stroke();
   x.fillStyle='#000';x.fillText(s[1],s[0],628+5+14);x.fillText(s[2],s[0],628+5+32);x.fillText('CADEM '+ANO_ACAD,s[0],628+5+50);});
  [[fs,278],[fp,778]].forEach(f=>{if(f[0]){const bw=200,bh=56,r=Math.min(bw/f[0].width,bh/f[0].height);const w=f[0].width*r,hh=f[0].height*r;x.drawImage(f[0],f[1]-w/2,624-hh,w,hh);}});
- /* sello */
- x.beginPath();x.arc(528,644,44,0,Math.PI*2);x.fillStyle='#012C11';x.fill();x.lineWidth=3;x.strokeStyle='#FFD300';x.stroke();
- x.beginPath();x.arc(528,644,37,0,Math.PI*2);x.lineWidth=1.5;x.stroke();
- if(paw)x.drawImage(paw,513,624,30,30*paw.height/paw.width);
- x.fillStyle='#fff';x.font='bold 8px '+SANS;if(x.letterSpacing!==undefined)x.letterSpacing='0.5px';x.fillText('APROBADO',528+0.3,669);if(x.letterSpacing!==undefined)x.letterSpacing='0px';
- x.fillStyle='#000';x.font='italic 11px '+SERIF;x.fillText('Horas contacto estimadas por el CADEM; no constituyen horas crédito acreditadas oficialmente.',cx,748+11);
  return cv;
 }
 async function downloadPNG(c){
