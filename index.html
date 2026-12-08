@@ -1744,7 +1744,7 @@ function certHTML(c,withId){
  +'<div class="ctr" style="top:262px;font-size:17px;font-style:italic;line-height:22px">Se certifica que</div>'
  +'<div class="ctr cname">'+esc(c.name)+'</div><div class="nline"></div>'
  +'<div class="cbody" style="top:352px">completó satisfactoriamente el módulo interactivo «Procedimiento Parlamentario según Robert\'s Rules of Order Newly Revised, 12.ª edición», dirigido a la representación estudiantil, y obtuvo una calificación de '+c.nota+' %, conforme al mínimo de 80 % requerido para su aprobación.</div>'
- +'<div class="cbody" style="top:434px;font-size:17px"><b>Horas contacto: 2.0</b></div>'
+ +'<div class="cbody" style="top:434px;font-size:17px"><b>2 Horas Contacto</b></div>'
  +'<div class="cbody" style="top:466px">Y PARA QUE ASÍ CONSTE, se expide el presente certificado en Mayagüez, Puerto Rico, hoy '+c.fecha+'.</div>'
  +'<div class="cbody" style="top:520px;font-size:13px;font-family:Consolas,\'Courier New\',monospace;letter-spacing:.04em">Código de verificación: '+c.code+'</div>'
  +(FIRMA_SECRETARIO_B64?'<img class="abs" alt="Firma" src="'+FIRMA_SECRETARIO_B64+'" style="left:178px;top:568px;width:200px;height:56px;object-fit:contain">':'')
@@ -1823,7 +1823,7 @@ async function makeCanvas(c){
  function wrap(text,top,font,lh,width){x.font=font;const words=text.split(' ');let line='',y=top+lh*0.75;words.forEach(w=>{const t=line?line+' '+w:w;if(x.measureText(t).width>width&&line){x.fillText(line,cx,y);y+=lh;line=w;}else line=t;});if(line)x.fillText(line,cx,y);}
  x.fillStyle='#000';
  wrap('completó satisfactoriamente el módulo interactivo «Procedimiento Parlamentario según Robert\'s Rules of Order Newly Revised, 12.ª edición», dirigido a la representación estudiantil, y obtuvo una calificación de '+c.nota+' %, conforme al mínimo de 80 % requerido para su aprobación.',352,'17px '+SERIF,24,800);
- wrap('Horas contacto: 2.0',434,'bold 17px '+SERIF,24,800);
+ wrap('2 Horas Contacto',434,'bold 17px '+SERIF,24,800);
  wrap('Y PARA QUE ASÍ CONSTE, se expide el presente certificado en Mayagüez, Puerto Rico, hoy '+c.fecha+'.',466,'17px '+SERIF,24,800);
  wrap('Código de verificación: '+c.code,520,'13px Consolas,"Courier New",monospace',18,800);
  /* firmas */
